@@ -165,6 +165,41 @@ nav{display:flex;gap:calc(var(--u)*1.1)}
 .mate div>span:last-child{font-size:.9em;margin-top:.35em}
 .panel>.mate{margin:.64em 0 .55em;justify-content:center}
 .panel small{color:#bdd3e9}
+.out{filter:grayscale(1);opacity:.64}
+#menu{width:min(100vw,215dvh);height:100dvh;position:relative;container-type:size;overflow:hidden;background:#12224e}
+#gateArt,#opening,#selection{position:absolute;inset:0;width:100%;height:100%}
+#gateArt{object-fit:cover}
+#opening{display:grid;justify-items:center;grid-template-rows:31% 38% 26% 5%;align-items:center}
+#titleLogo{width:min(78cqw,91cqh);image-rendering:pixelated;filter:drop-shadow(0 .65cqh 0 #1014379e);animation:float 3s steps(5) infinite}
+@keyframes float{50%{translate:0 -.85cqh}}
+#startGame{grid-row:3;--px:max(2px,.54cqh);font-size:min(4.3cqw,5.1cqh);min-width:7.15em;height:2.06em;letter-spacing:.09em;
+ display:flex;justify-content:center;align-items:center;gap:.44em;padding:.05em .8em .12em;border-radius:.18em}
+#startGame:before{content:"";width:.59em;height:.71em;background:#5d301d;clip-path:polygon(0 0,30% 0,30% 15%,56% 15%,56% 30%,79% 30%,79% 42%,100% 42%,100% 58%,79% 58%,79% 70%,56% 70%,56% 85%,30% 85%,30% 100%,0 100%)}
+#selection{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5cqh;
+ background:linear-gradient(#07112aaf,#102249b8,#0c1635df);backdrop-filter:blur(3px);animation:pop .17s ease-out}
+#selection h1,#selection p{margin:0;letter-spacing:.1em;text-shadow:0 .1em #111733,0 0 .3em #0f1948}
+#selection h1{color:#ffdf84;font-size:min(4.4cqw,7cqh)}
+#selection h1:before,#selection h1:after{content:"";display:inline-block;width:1.9em;height:.09em;vertical-align:middle;margin:0 .48em;background:linear-gradient(90deg,transparent,#ffdc7c)}
+#selection h1:after{transform:scaleX(-1)}
+#selection p{font-size:min(1.63cqw,3.5cqh)}
+#characters{display:flex;justify-content:center;gap:1.6cqw}
+.pick{--px:max(2px,.24cqw);--line:#9bbce5;--base:linear-gradient(#33507a,#1e3057 75%,#111d3c 75%);width:min(15.5cqw,29cqh);
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.5em;padding:.5em .2em .55em;
+ font-size:min(2.08cqw,3.95cqh);text-shadow:0 .12em #10162d;transition:translate .15s}
+.pick canvas{width:87%;filter:drop-shadow(0 .18em 0 #0a122b99);animation:breathe 2.6s steps(2) infinite}
+.pick:nth-child(even) canvas{animation-delay:-1.3s}
+.pick:is(:hover,:focus-visible,:active){--line:#ffdf82;--base:linear-gradient(#97654a,#5d3643 75%,#382337 75%);color:#ffe483;translate:0 -1cqh}
+@media(min-aspect-ratio:16/9){#gateArt{object-fit:fill}}
+@media(max-aspect-ratio: 1/1){
+  #opening{grid-template-rows:38% 32% 25% 5%}
+  #titleLogo{width:88cqw}
+  #startGame{font-size:min(7cqw,4.5cqh);--px:max(2px,.74cqw)}
+  #selection{gap:4.2cqh}
+  #selection h1{font-size:min(7.5cqw,6cqh)}
+  #selection p{font-size:min(3.6cqw,2.8cqh)}
+  #characters{width:min(100%,80cqh);flex-wrap:wrap;gap:3.4cqh 3cqw}
+  .pick{width:min(28cqw,21.5cqh);font-size:min(4.2cqw,3.05cqh)}
+}
 @media(max-aspect-ratio: 6/5) {
   #game{height:100dvh;width:100vw;background:linear-gradient(#1a2545,#202e50 70%,#121932)}
   #game>*{--u:min(1.75cqw,1.1cqh);--px:max(1.5px,calc(var(--u)*.24))}
@@ -220,15 +255,27 @@ nav{display:flex;gap:calc(var(--u)*1.1)}
 </style>
 </head>
 <body>
-<main id="game">
+<section id="menu">
+  <canvas id="gateArt" aria-label="风雪中的胜利一中南门"></canvas>
+  <div id="opening">
+    <img id="titleLogo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTIzIDI2IiB3aWR0aD0iNDkyIiBoZWlnaHQ9IjEwNCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KICA8dGl0bGU+56eL6KOk5paX5Zyw5Li7PC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmOGE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjM4IiBzdG9wLWNvbG9yPSIjZmZlNzY3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjUxIiBzdG9wLWNvbG9yPSIjZmZkNDUyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjZmZiNzM2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmODMzOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaWNlIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTEiIHN0b3AtY29sb3I9IiNmNWZkZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiNkNGY2ZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODNjN2ZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHBhdGggaWQ9InFpdWt1IiBkPSJNMjkgNWgzdjFoLTNaTTM3IDVoMnYxaC0yWk0yNiA2aDZ2MWgtNlpNMzcgNmgydjFoLTJaTTI2IDdoNHYxaC00Wk0zMyA3aDF2MWgtMVpNMzcgN2gydjFoLTJaTTQxIDdoMnYxaC0yWk0yOCA4aDJ2MWgtMlpNMzMgOGgydjFoLTJaTTM3IDhoMnYxaC0yWk00MSA4aDJ2MWgtMlpNMjUgOWg3djFoLTdaTTMzIDloMnYxaC0yWk0zNyA5aDJ2MWgtMlpNNDAgOWgzdjFoLTNaTTI0IDEwaDd2MWgtN1pNMzIgMTBoM3YxaC0zWk0zNiAxMGgydjFoLTJaTTM5IDEwaDJ2MWgtMlpNMjYgMTFoNHYxaC00Wk0zMyAxMWgydjFoLTJaTTM2IDExaDJ2MWgtMlpNMzkgMTFoMXYxaC0xWk0yNiAxMmg1djFoLTVaTTM2IDEyaDN2MWgtM1pNMjUgMTNoNHYxaC00Wk0zMCAxM2gxdjFoLTFaTTM1IDEzaDR2MWgtNFpNMjUgMTRoNHYxaC00Wk0zMSAxNGgxdjFoLTFaTTM1IDE0aDR2MWgtNFpNMjQgMTVoNXYxaC01Wk0zNCAxNWg2djFoLTZaTTIzIDE2aDJ2MWgtMlpNMjYgMTZoMnYxaC0yWk0zMyAxNmgzdjFoLTNaTTM3IDE2aDJ2MWgtMlpNMjMgMTdoMXYxaC0xWk0yNiAxN2gydjFoLTJaTTMyIDE3aDN2MWgtM1pNMzcgMTdoM3YxaC0zWk0yNiAxOGgydjFoLTJaTTMxIDE4aDR2MWgtNFpNMzggMThoM3YxaC0zWk0yNiAxOWgydjFoLTJaTTMwIDE5aDR2MWgtNFpNMzggMTloM3YxaC0zWk0yNiAyMGgydjFoLTJaTTMwIDIwaDN2MWgtM1pNMzkgMjBoMnYxaC0yWk00NiA1aDN2MWgtM1pNNTcgNWgzdjFoLTNaTTQ3IDZoMnYxaC0yWk01OCA2aDN2MWgtM1pNNTIgN2gxMnYxaC0xMlpNNDUgOGg2djFoLTZaTTUyIDhoMTJ2MWgtMTJaTTQ1IDloNnYxaC02Wk01MiA5aDJ2MWgtMlpNNTggOWgydjFoLTJaTTQ3IDEwaDN2MWgtM1pNNTEgMTBoMnYxaC0yWk01NCAxMGg5djFoLTlaTTQ2IDExaDN2MWgtM1pNNTEgMTFoMnYxaC0yWk01NCAxMWg5djFoLTlaTTQ1IDEyaDN2MWgtM1pNNDkgMTJoMXYxaC0xWk01MSAxMmgydjFoLTJaTTU1IDEyaDJ2MWgtMlpNNTggMTJoMnYxaC0yWk00NCAxM2g2djFoLTZaTTUxIDEzaDJ2MWgtMlpNNTQgMTNoMnYxaC0yWk01OCAxM2gydjFoLTJaTTQ0IDE0aDV2MWgtNVpNNTEgMTRoMnYxaC0yWk01NCAxNGg5djFoLTlaTTQ0IDE1aDF2MWgtMVpNNDYgMTVoNHYxaC00Wk01MSAxNWgydjFoLTJaTTU0IDE1aDl2MWgtOVpNNDUgMTZoMnYxaC0yWk00OCAxNmgxdjFoLTFaTTUwIDE2aDJ2MWgtMlpNNTcgMTZoMnYxaC0yWk00NSAxN2gydjFoLTJaTTUwIDE3aDJ2MWgtMlpNNTMgMTdoOXYxaC05Wk00NSAxOGgydjFoLTJaTTQ5IDE4aDN2MWgtM1pNNTMgMThoOXYxaC05Wk00NSAxOWgydjFoLTJaTTQ5IDE5aDJ2MWgtMlpNNTcgMTloMnYxaC0yWk00NSAyMGgydjFoLTJaTTQ5IDIwaDF2MWgtMVpNNTcgMjBoMnYxaC0yWiIvPgogICAgPHBhdGggaWQ9ImRpemh1IiBkPSJNNzYgNWgzdjFoLTNaTTY4IDZoM3YxaC0zWk03NiA2aDN2MWgtM1pNNjkgN2g0djFoLTRaTTc2IDdoM3YxaC0zWk03MCA4aDR2MWgtNFpNNzYgOGgzdjFoLTNaTTcyIDloMXYxaC0xWk03NiA5aDN2MWgtM1pNNjYgMTBoM3YxaC0zWk03NSAxMGgzdjFoLTNaTTY3IDExaDR2MWgtNFpNNzUgMTFoM3YxaC0zWk02OCAxMmg0djFoLTRaTTc1IDEyaDN2MWgtM1pNNzAgMTNoMXYxaC0xWk03NSAxM2gzdjFoLTNaTTY2IDE0aDE2djFoLTE2Wk02NiAxNWgxNnYxaC0xNlpNNjUgMTZoMTZ2MWgtMTZaTTc0IDE3aDN2MWgtM1pNNzQgMThoM3YxaC0zWk03NCAxOWgzdjFoLTNaTTc0IDIwaDN2MWgtM1pNODcgNWgydjFoLTJaTTk1IDVoMnYxaC0yWk04NyA2aDJ2MWgtMlpNOTUgNmgydjFoLTJaTTg3IDdoMnYxaC0yWk05MSA3aDJ2MWgtMlpNOTUgN2gydjFoLTJaTTEwMSA3aDJ2MWgtMlpNODcgOGgydjFoLTJaTTkxIDhoMnYxaC0yWk05NSA4aDJ2MWgtMlpNOTkgOGg0djFoLTRaTTg3IDloMnYxaC0yWk05MSA5aDJ2MWgtMlpNOTUgOWg4djFoLThaTTg0IDEwaDV2MWgtNVpNOTAgMTBoOHYxaC04Wk0xMDAgMTBoMnYxaC0yWk04NCAxMWg1djFoLTVaTTkwIDExaDZ2MWgtNlpNMTAwIDExaDJ2MWgtMlpNODYgMTJoMTB2MWgtMTBaTTEwMCAxMmgydjFoLTJaTTg2IDEzaDJ2MWgtMlpNOTAgMTNoMnYxaC0yWk05NCAxM2gydjFoLTJaTTk5IDEzaDN2MWgtM1pNODYgMTRoMnYxaC0yWk05MCAxNGgydjFoLTJaTTk0IDE0aDJ2MWgtMlpNOTggMTRoNHYxaC00Wk04NiAxNWgydjFoLTJaTTkwIDE1aDJ2MWgtMlpNOTQgMTVoMnYxaC0yWk05OSAxNWgydjFoLTJaTTg1IDE2aDJ2MWgtMlpNODggMTZoM3YxaC0zWk05MyAxNmgydjFoLTJaTTk5IDE2aDJ2MWgtMlpNODUgMTdoNnYxaC02Wk05MyAxN2gydjFoLTJaTTk5IDE3aDJ2MWgtMlpNODMgMThoNXYxaC01Wk04OSAxOGgydjFoLTJaTTk5IDE4aDJ2MWgtMlpNODMgMTloMnYxaC0yWk04OSAxOWgxMnYxaC0xMlpNOTAgMjBoMTB2MWgtMTBaTTExMSA1aDN2MWgtM1pNMTEyIDZoM3YxaC0zWk0xMTMgN2gzdjFoLTNaTTEwNiA4aDE0djFoLTE0Wk0xMDYgOWgxNHYxaC0xNFpNMTEwIDEwaDR2MWgtNFpNMTEwIDExaDR2MWgtNFpNMTA2IDEyaDEydjFoLTEyWk0xMDYgMTNoMTJ2MWgtMTJaTTEwNiAxNGgxMnYxaC0xMlpNMTEwIDE1aDR2MWgtNFpNMTA5IDE2aDR2MWgtNFpNMTA5IDE3aDR2MWgtNFpNMTAzIDE4aDE2djFoLTE2Wk0xMDMgMTloMTZ2MWgtMTZaTTEwMyAyMGgxNnYxaC0xNloiLz4KICAgIDxnIGlkPSJ3b3JkIj48dXNlIHhsaW5rOmhyZWY9IiNxaXVrdSIvPjx1c2UgeGxpbms6aHJlZj0iI2Rpemh1Ii8+PC9nPgogIDwvZGVmcz4KICA8Zz4KICAgIDxwYXRoIGQ9Ik03IDRoMTN2MWgtMTNaTTcgNWgxM3YxaC0xM1pNNiA2aDE0djFoLTE0Wk02IDdoMTR2MWgtMTRaTTUgOGgxNXYxaC0xNVpNNSA5aDE1djFoLTE1Wk00IDEwaDE2djFoLTE2Wk00IDExaDE2djFoLTE2Wk00IDEyaDd2MWgtN1pNMTMgMTJoN3YxaC03Wk0zIDEzaDd2MWgtN1pNMTMgMTNoN3YxaC03Wk0zIDE0aDd2MWgtN1pNMTMgMTRoN3YxaC03Wk0zIDE1aDZ2MWgtNlpNMTMgMTVoN3YxaC03Wk0yIDE2aDd2MWgtN1pNMTMgMTZoN3YxaC03Wk0yIDE3aDZ2MWgtNlpNMTMgMTdoN3YxaC03Wk0yIDE4aDZ2MWgtNlpNMTMgMThoN3YxaC03Wk0yIDE5aDV2MWgtNVpNMTMgMTloN3YxaC03Wk0yIDIwaDV2MWgtNVpNMTMgMjBoN3YxaC03Wk0yIDIxaDV2MWgtNVpNMTMgMjFoN3YxaC03Wk0xMyAyMmg3djFoLTdaIiBmaWxsPSIjMTAxMjJmIiBzdHJva2U9IiMxMDEyMmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8cGF0aCBmaWxsPSIjZWUyNDNkIiBkPSJNMTEgNmg4djFoLThaTTE1IDdoNHYxaC00Wk0xNyA4aDJ2MWgtMlpNMTEgOWgxdjFoLTFaTTEzIDloMnYxaC0yWk0xNiA5aDN2MWgtM1pNMTAgMTBoOXYxaC05Wk05IDExaDJ2MWgtMlpNMTMgMTFoNnYxaC02Wk05IDEyaDF2MWgtMVpNMTQgMTJoNXYxaC01Wk04IDEzaDF2MWgtMVpNMTQgMTNoNXYxaC01Wk04IDE0aDF2MWgtMVpNMTQgMTRoNXYxaC01Wk02IDE1aDJ2MWgtMlpNMTQgMTVoMnYxaC0yWk0xNyAxNWgydjFoLTJaTTUgMTZoM3YxaC0zWk0xNCAxNmgxdjFoLTFaTTE4IDE2aDF2MWgtMVpNNSAxN2gydjFoLTJaTTE0IDE3aDJ2MWgtMlpNMTcgMTdoMnYxaC0yWk00IDE4aDN2MWgtM1pNMTQgMThoNXYxaC01Wk0yIDE5aDR2MWgtNFpNMTQgMTloNXYxaC01Wk0xNSAyMGgzdjFoLTNaIi8+CiAgICA8cGF0aCBmaWxsPSIjZmZmMmJjIiBkPSJNNyA0aDEzdjFoLTEzWk04IDVoMXYxaC0xWk0xMCA1aDF2MWgtMVpNMTIgNWgxdjFoLTFaTTE0IDVoMXYxaC0xWk0xNiA1aDF2MWgtMVpNMTggNWgxdjFoLTFaTTEwIDdoMnYxaC0yWk0xMyA3aDF2MWgtMVpNMTAgOGgxdjFoLTFaTTEyIDhoMnYxaC0yWk0xNSA4aDF2MWgtMVpNMTIgOWgxdjFoLTFaTTE1IDloMXYxaC0xWk0yIDIwaDV2MWgtNVpNMyAyMWgxdjFoLTFaTTUgMjFoMXYxaC0xWk0xMyAyMWg3djFoLTdaTTE0IDIyaDF2MWgtMVpNMTYgMjJoMXYxaC0xWk0xOCAyMmgxdjFoLTFaIi8+CiAgICA8cGF0aCBmaWxsPSIjZmZiZDg4IiBkPSJNNyA1aDF2MWgtMVpNOSA1aDF2MWgtMVpNMTEgNWgxdjFoLTFaTTEzIDVoMXYxaC0xWk0xNSA1aDF2MWgtMVpNMTcgNWgxdjFoLTFaTTE5IDVoMXYxaC0xWk0yIDIxaDF2MWgtMVpNNCAyMWgxdjFoLTFaTTYgMjFoMXYxaC0xWk0xMyAyMmgxdjFoLTFaTTE1IDIyaDF2MWgtMVpNMTcgMjJoMXYxaC0xWk0xOSAyMmgxdjFoLTFaIi8+CiAgICA8cGF0aCBmaWxsPSIjZmY1ODQyIiBkPSJNOCA2aDN2MWgtM1pNNyA3aDN2MWgtM1pNMTIgN2gxdjFoLTFaTTE0IDdoMXYxaC0xWk03IDhoM3YxaC0zWk0xMSA4aDF2MWgtMVpNMTQgOGgxdjFoLTFaTTE2IDhoMXYxaC0xWk02IDloNXYxaC01Wk02IDEwaDR2MWgtNFpNNSAxMWg0djFoLTRaTTUgMTJoNHYxaC00Wk01IDEzaDN2MWgtM1pNNCAxNGg0djFoLTRaTTMgMTVoM3YxaC0zWk0xNiAxNWgxdjFoLTFaTTMgMTZoMnYxaC0yWk0xNSAxNmgzdjFoLTNaTTMgMTdoMnYxaC0yWk0xNiAxN2gxdjFoLTFaTTIgMThoMnYxaC0yWiIvPgogICAgPHBhdGggZmlsbD0iI2ZmOTU3MyIgZD0iTTYgNmgydjFoLTJaTTYgN2gxdjFoLTFaTTUgOGgydjFoLTJaTTUgOWgxdjFoLTFaTTQgMTBoMnYxaC0yWk00IDExaDF2MWgtMVpNNCAxMmgxdjFoLTFaTTMgMTNoMnYxaC0yWk0zIDE0aDF2MWgtMVpNMiAxNmgxdjFoLTFaTTIgMTdoMXYxaC0xWiIvPgogICAgPHBhdGggZmlsbD0iI2I4MjU0NyIgZD0iTTE5IDZoMXYxaC0xWk0xOSA3aDF2MWgtMVpNMTkgOGgxdjFoLTFaTTE5IDloMXYxaC0xWk0xOSAxMGgxdjFoLTFaTTExIDExaDJ2MWgtMlpNMTkgMTFoMXYxaC0xWk0xMCAxMmgxdjFoLTFaTTEzIDEyaDF2MWgtMVpNMTkgMTJoMXYxaC0xWk05IDEzaDF2MWgtMVpNMTMgMTNoMXYxaC0xWk0xOSAxM2gxdjFoLTFaTTkgMTRoMXYxaC0xWk0xMyAxNGgxdjFoLTFaTTE5IDE0aDF2MWgtMVpNOCAxNWgxdjFoLTFaTTEzIDE1aDF2MWgtMVpNMTkgMTVoMXYxaC0xWk04IDE2aDF2MWgtMVpNMTMgMTZoMXYxaC0xWk0xOSAxNmgxdjFoLTFaTTcgMTdoMXYxaC0xWk0xMyAxN2gxdjFoLTFaTTE5IDE3aDF2MWgtMVpNNyAxOGgxdjFoLTFaTTEzIDE4aDF2MWgtMVpNMTkgMThoMXYxaC0xWk02IDE5aDF2MWgtMVpNMTMgMTloMXYxaC0xWk0xOSAxOWgxdjFoLTFaTTEzIDIwaDJ2MWgtMlpNMTggMjBoMnYxaC0yWiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjMDcwZTI5IiBzdHJva2U9IiMwNzBlMjkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiN3b3JkIiB5PSIyIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiN3b3JkIi8+CiAgPC9nPgogIDx1c2UgeGxpbms6aHJlZj0iI3FpdWt1IiBmaWxsPSIjOTAyNjMyIiB5PSIxIi8+CiAgPHVzZSB4bGluazpocmVmPSIjZGl6aHUiIGZpbGw9IiMzODUyOTYiIHk9IjEiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNxaXVrdSIgZmlsbD0idXJsKCNnb2xkKSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI2Rpemh1IiBmaWxsPSJ1cmwoI2ljZSkiLz4KICA8cGF0aCBkPSJNMjUgNWgxVjRoMlYzaDNWMmg0djFoMnYyaC0zdjFoLTV2MWgtMnYxaC0yeiBNNTYgNGgyVjNoM1YyaDJ2MWgxdjFoMXYzaC0yVjZoLTJWNWgtNXogTTg1IDVoMlY0aDJWMmg0djFoMnYxaDN2MWgtM3YxaC00VjVoLTJ2MWgtMnYxaC0yeiBNMTEzIDVWNGgzVjNoNHYxaDF2M2gtMlY2aC0zVjV6IiBmaWxsPSIjZTVmOGZmIiBzdHJva2U9IiMwYzE3M2IiIHN0cm9rZS13aWR0aD0iMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAtMSkiLz4KICA8cGF0aCBkPSJNMjUgNWgxVjRoMlYzaDNWMmg0djFoMnYyaC0zdjFoLTV2MWgtMnYxaC0yeiBNNTYgNGgyVjNoM1YyaDJ2MWgxdjFoMXYzaC0yVjZoLTJWNWgtNXogTTg1IDVoMlY0aDJWMmg0djFoMnYxaDN2MWgtM3YxaC00VjVoLTJ2MWgtMnYxaC0yeiBNMTEzIDVWNGgzVjNoNHYxaDF2M2gtMlY2aC0zVjV6IiBmaWxsPSIjOGJjN2YwIi8+CiAgPHBhdGggZD0iTTI1IDdWNWgxVjRoMlYzaDNWMmg0djFoMnYxaC00djFoLTR2MWgtMnYxeiBNNTYgNGgyVjNoM1YyaDJ2MWgxdjFoMXYxaC0yVjR6IE04NSA2VjVoMlY0aDJWMmg0djFoMnYxaDN2MWgtM1Y0aC04djJ6IE0xMTMgNGgzVjNoNHYxaDF2MWgtNFY0eiIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4=" alt="秋裤斗地主">
+    <button id="startGame" class="key gold">开始游戏</button>
+  </div>
+  <div id="selection" hidden>
+    <h1>选择角色</h1>
+    <div id="characters"></div>
+    <p>每人 30 条秋裤 · 选一位同学上桌</p>
+  </div>
+</section>
+<main id="game" hidden>
   <div id="room"></div>
   <canvas id="snowfall" width="310" height="174" aria-hidden="true"></canvas>
   <header>
-    <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTIzIDI2IiB3aWR0aD0iNDkyIiBoZWlnaHQ9IjEwNCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KICA8dGl0bGU+56eL6KOk5paX5Zyw5Li7PC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmOGE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjM4IiBzdG9wLWNvbG9yPSIjZmZlNzY3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjUxIiBzdG9wLWNvbG9yPSIjZmZkNDUyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjZmZiNzM2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmODMzOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaWNlIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTEiIHN0b3AtY29sb3I9IiNmNWZkZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiNkNGY2ZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODNjN2ZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHBhdGggaWQ9InFpdWt1IiBkPSJNMjkgNWgzdjFoLTNaTTM3IDVoMnYxaC0yWk0yNiA2aDZ2MWgtNlpNMzcgNmgydjFoLTJaTTI2IDdoNHYxaC00Wk0zMyA3aDF2MWgtMVpNMzcgN2gydjFoLTJaTTQxIDdoMnYxaC0yWk0yOCA4aDJ2MWgtMlpNMzMgOGgydjFoLTJaTTM3IDhoMnYxaC0yWk00MSA4aDJ2MWgtMlpNMjUgOWg3djFoLTdaTTMzIDloMnYxaC0yWk0zNyA5aDJ2MWgtMlpNNDAgOWgzdjFoLTNaTTI0IDEwaDd2MWgtN1pNMzIgMTBoM3YxaC0zWk0zNiAxMGgydjFoLTJaTTM5IDEwaDJ2MWgtMlpNMjYgMTFoNHYxaC00Wk0zMyAxMWgydjFoLTJaTTM2IDExaDJ2MWgtMlpNMzkgMTFoMXYxaC0xWk0yNiAxMmg1djFoLTVaTTM2IDEyaDN2MWgtM1pNMjUgMTNoNHYxaC00Wk0zMCAxM2gxdjFoLTFaTTM1IDEzaDR2MWgtNFpNMjUgMTRoNHYxaC00Wk0zMSAxNGgxdjFoLTFaTTM1IDE0aDR2MWgtNFpNMjQgMTVoNXYxaC01Wk0zNCAxNWg2djFoLTZaTTIzIDE2aDJ2MWgtMlpNMjYgMTZoMnYxaC0yWk0zMyAxNmgzdjFoLTNaTTM3IDE2aDJ2MWgtMlpNMjMgMTdoMXYxaC0xWk0yNiAxN2gydjFoLTJaTTMyIDE3aDN2MWgtM1pNMzcgMTdoM3YxaC0zWk0yNiAxOGgydjFoLTJaTTMxIDE4aDR2MWgtNFpNMzggMThoM3YxaC0zWk0yNiAxOWgydjFoLTJaTTMwIDE5aDR2MWgtNFpNMzggMTloM3YxaC0zWk0yNiAyMGgydjFoLTJaTTMwIDIwaDN2MWgtM1pNMzkgMjBoMnYxaC0yWk00NiA1aDN2MWgtM1pNNTcgNWgzdjFoLTNaTTQ3IDZoMnYxaC0yWk01OCA2aDN2MWgtM1pNNTIgN2gxMnYxaC0xMlpNNDUgOGg2djFoLTZaTTUyIDhoMTJ2MWgtMTJaTTQ1IDloNnYxaC02Wk01MiA5aDJ2MWgtMlpNNTggOWgydjFoLTJaTTQ3IDEwaDN2MWgtM1pNNTEgMTBoMnYxaC0yWk01NCAxMGg5djFoLTlaTTQ2IDExaDN2MWgtM1pNNTEgMTFoMnYxaC0yWk01NCAxMWg5djFoLTlaTTQ1IDEyaDN2MWgtM1pNNDkgMTJoMXYxaC0xWk01MSAxMmgydjFoLTJaTTU1IDEyaDJ2MWgtMlpNNTggMTJoMnYxaC0yWk00NCAxM2g2djFoLTZaTTUxIDEzaDJ2MWgtMlpNNTQgMTNoMnYxaC0yWk01OCAxM2gydjFoLTJaTTQ0IDE0aDV2MWgtNVpNNTEgMTRoMnYxaC0yWk01NCAxNGg5djFoLTlaTTQ0IDE1aDF2MWgtMVpNNDYgMTVoNHYxaC00Wk01MSAxNWgydjFoLTJaTTU0IDE1aDl2MWgtOVpNNDUgMTZoMnYxaC0yWk00OCAxNmgxdjFoLTFaTTUwIDE2aDJ2MWgtMlpNNTcgMTZoMnYxaC0yWk00NSAxN2gydjFoLTJaTTUwIDE3aDJ2MWgtMlpNNTMgMTdoOXYxaC05Wk00NSAxOGgydjFoLTJaTTQ5IDE4aDN2MWgtM1pNNTMgMThoOXYxaC05Wk00NSAxOWgydjFoLTJaTTQ5IDE5aDJ2MWgtMlpNNTcgMTloMnYxaC0yWk00NSAyMGgydjFoLTJaTTQ5IDIwaDF2MWgtMVpNNTcgMjBoMnYxaC0yWiIvPgogICAgPHBhdGggaWQ9ImRpemh1IiBkPSJNNzYgNWgzdjFoLTNaTTY4IDZoM3YxaC0zWk03NiA2aDN2MWgtM1pNNjkgN2g0djFoLTRaTTc2IDdoM3YxaC0zWk03MCA4aDR2MWgtNFpNNzYgOGgzdjFoLTNaTTcyIDloMXYxaC0xWk03NiA5aDN2MWgtM1pNNjYgMTBoM3YxaC0zWk03NSAxMGgzdjFoLTNaTTY3IDExaDR2MWgtNFpNNzUgMTFoM3YxaC0zWk02OCAxMmg0djFoLTRaTTc1IDEyaDN2MWgtM1pNNzAgMTNoMXYxaC0xWk03NSAxM2gzdjFoLTNaTTY2IDE0aDE2djFoLTE2Wk02NiAxNWgxNnYxaC0xNlpNNjUgMTZoMTZ2MWgtMTZaTTc0IDE3aDN2MWgtM1pNNzQgMThoM3YxaC0zWk03NCAxOWgzdjFoLTNaTTc0IDIwaDN2MWgtM1pNODcgNWgydjFoLTJaTTk1IDVoMnYxaC0yWk04NyA2aDJ2MWgtMlpNOTUgNmgydjFoLTJaTTg3IDdoMnYxaC0yWk05MSA3aDJ2MWgtMlpNOTUgN2gydjFoLTJaTTEwMSA3aDJ2MWgtMlpNODcgOGgydjFoLTJaTTkxIDhoMnYxaC0yWk05NSA4aDJ2MWgtMlpNOTkgOGg0djFoLTRaTTg3IDloMnYxaC0yWk05MSA5aDJ2MWgtMlpNOTUgOWg4djFoLThaTTg0IDEwaDV2MWgtNVpNOTAgMTBoOHYxaC04Wk0xMDAgMTBoMnYxaC0yWk04NCAxMWg1djFoLTVaTTkwIDExaDZ2MWgtNlpNMTAwIDExaDJ2MWgtMlpNODYgMTJoMTB2MWgtMTBaTTEwMCAxMmgydjFoLTJaTTg2IDEzaDJ2MWgtMlpNOTAgMTNoMnYxaC0yWk05NCAxM2gydjFoLTJaTTk5IDEzaDN2MWgtM1pNODYgMTRoMnYxaC0yWk05MCAxNGgydjFoLTJaTTk0IDE0aDJ2MWgtMlpNOTggMTRoNHYxaC00Wk04NiAxNWgydjFoLTJaTTkwIDE1aDJ2MWgtMlpNOTQgMTVoMnYxaC0yWk05OSAxNWgydjFoLTJaTTg1IDE2aDJ2MWgtMlpNODggMTZoM3YxaC0zWk05MyAxNmgydjFoLTJaTTk5IDE2aDJ2MWgtMlpNODUgMTdoNnYxaC02Wk05MyAxN2gydjFoLTJaTTk5IDE3aDJ2MWgtMlpNODMgMThoNXYxaC01Wk04OSAxOGgydjFoLTJaTTk5IDE4aDJ2MWgtMlpNODMgMTloMnYxaC0yWk04OSAxOWgxMnYxaC0xMlpNOTAgMjBoMTB2MWgtMTBaTTExMSA1aDN2MWgtM1pNMTEyIDZoM3YxaC0zWk0xMTMgN2gzdjFoLTNaTTEwNiA4aDE0djFoLTE0Wk0xMDYgOWgxNHYxaC0xNFpNMTEwIDEwaDR2MWgtNFpNMTEwIDExaDR2MWgtNFpNMTA2IDEyaDEydjFoLTEyWk0xMDYgMTNoMTJ2MWgtMTJaTTEwNiAxNGgxMnYxaC0xMlpNMTEwIDE1aDR2MWgtNFpNMTA5IDE2aDR2MWgtNFpNMTA5IDE3aDR2MWgtNFpNMTAzIDE4aDE2djFoLTE2Wk0xMDMgMTloMTZ2MWgtMTZaTTEwMyAyMGgxNnYxaC0xNloiLz4KICAgIDxnIGlkPSJ3b3JkIj48dXNlIHhsaW5rOmhyZWY9IiNxaXVrdSIvPjx1c2UgeGxpbms6aHJlZj0iI2Rpemh1Ii8+PC9nPgogIDwvZGVmcz4KICA8Zz4KICAgIDxwYXRoIGQ9Ik03IDRoMTN2MWgtMTNaTTcgNWgxM3YxaC0xM1pNNiA2aDE0djFoLTE0Wk02IDdoMTR2MWgtMTRaTTUgOGgxNXYxaC0xNVpNNSA5aDE1djFoLTE1Wk00IDEwaDE2djFoLTE2Wk00IDExaDE2djFoLTE2Wk00IDEyaDd2MWgtN1pNMTMgMTJoN3YxaC03Wk0zIDEzaDd2MWgtN1pNMTMgMTNoN3YxaC03Wk0zIDE0aDd2MWgtN1pNMTMgMTRoN3YxaC03Wk0zIDE1aDZ2MWgtNlpNMTMgMTVoN3YxaC03Wk0yIDE2aDd2MWgtN1pNMTMgMTZoN3YxaC03Wk0yIDE3aDZ2MWgtNlpNMTMgMTdoN3YxaC03Wk0yIDE4aDZ2MWgtNlpNMTMgMThoN3YxaC03Wk0yIDE5aDV2MWgtNVpNMTMgMTloN3YxaC03Wk0yIDIwaDV2MWgtNVpNMTMgMjBoN3YxaC03Wk0yIDIxaDV2MWgtNVpNMTMgMjFoN3YxaC03Wk0xMyAyMmg3djFoLTdaIiBmaWxsPSIjMTAxMjJmIiBzdHJva2U9IiMxMDEyMmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8cGF0aCBmaWxsPSIjZWUyNDNkIiBkPSJNMTEgNmg4djFoLThaTTE1IDdoNHYxaC00Wk0xNyA4aDJ2MWgtMlpNMTEgOWgxdjFoLTFaTTEzIDloMnYxaC0yWk0xNiA5aDN2MWgtM1pNMTAgMTBoOXYxaC05Wk05IDExaDJ2MWgtMlpNMTMgMTFoNnYxaC02Wk05IDEyaDF2MWgtMVpNMTQgMTJoNXYxaC01Wk04IDEzaDF2MWgtMVpNMTQgMTNoNXYxaC01Wk04IDE0aDF2MWgtMVpNMTQgMTRoNXYxaC01Wk02IDE1aDJ2MWgtMlpNMTQgMTVoMnYxaC0yWk0xNyAxNWgydjFoLTJaTTUgMTZoM3YxaC0zWk0xNCAxNmgxdjFoLTFaTTE4IDE2aDF2MWgtMVpNNSAxN2gydjFoLTJaTTE0IDE3aDJ2MWgtMlpNMTcgMTdoMnYxaC0yWk00IDE4aDN2MWgtM1pNMTQgMThoNXYxaC01Wk0yIDE5aDR2MWgtNFpNMTQgMTloNXYxaC01Wk0xNSAyMGgzdjFoLTNaIi8+CiAgICA8cGF0aCBmaWxsPSIjZmZmMmJjIiBkPSJNNyA0aDEzdjFoLTEzWk04IDVoMXYxaC0xWk0xMCA1aDF2MWgtMVpNMTIgNWgxdjFoLTFaTTE0IDVoMXYxaC0xWk0xNiA1aDF2MWgtMVpNMTggNWgxdjFoLTFaTTEwIDdoMnYxaC0yWk0xMyA3aDF2MWgtMVpNMTAgOGgxdjFoLTFaTTEyIDhoMnYxaC0yWk0xNSA4aDF2MWgtMVpNMTIgOWgxdjFoLTFaTTE1IDloMXYxaC0xWk0yIDIwaDV2MWgtNVpNMyAyMWgxdjFoLTFaTTUgMjFoMXYxaC0xWk0xMyAyMWg3djFoLTdaTTE0IDIyaDF2MWgtMVpNMTYgMjJoMXYxaC0xWk0xOCAyMmgxdjFoLTFaIi8+CiAgICA8cGF0aCBmaWxsPSIjZmZiZDg4IiBkPSJNNyA1aDF2MWgtMVpNOSA1aDF2MWgtMVpNMTEgNWgxdjFoLTFaTTEzIDVoMXYxaC0xWk0xNSA1aDF2MWgtMVpNMTcgNWgxdjFoLTFaTTE5IDVoMXYxaC0xWk0yIDIxaDF2MWgtMVpNNCAyMWgxdjFoLTFaTTYgMjFoMXYxaC0xWk0xMyAyMmgxdjFoLTFaTTE1IDIyaDF2MWgtMVpNMTcgMjJoMXYxaC0xWk0xOSAyMmgxdjFoLTFaIi8+CiAgICA8cGF0aCBmaWxsPSIjZmY1ODQyIiBkPSJNOCA2aDN2MWgtM1pNNyA3aDN2MWgtM1pNMTIgN2gxdjFoLTFaTTE0IDdoMXYxaC0xWk03IDhoM3YxaC0zWk0xMSA4aDF2MWgtMVpNMTQgOGgxdjFoLTFaTTE2IDhoMXYxaC0xWk02IDloNXYxaC01Wk02IDEwaDR2MWgtNFpNNSAxMWg0djFoLTRaTTUgMTJoNHYxaC00Wk01IDEzaDN2MWgtM1pNNCAxNGg0djFoLTRaTTMgMTVoM3YxaC0zWk0xNiAxNWgxdjFoLTFaTTMgMTZoMnYxaC0yWk0xNSAxNmgzdjFoLTNaTTMgMTdoMnYxaC0yWk0xNiAxN2gxdjFoLTFaTTIgMThoMnYxaC0yWiIvPgogICAgPHBhdGggZmlsbD0iI2ZmOTU3MyIgZD0iTTYgNmgydjFoLTJaTTYgN2gxdjFoLTFaTTUgOGgydjFoLTJaTTUgOWgxdjFoLTFaTTQgMTBoMnYxaC0yWk00IDExaDF2MWgtMVpNNCAxMmgxdjFoLTFaTTMgMTNoMnYxaC0yWk0zIDE0aDF2MWgtMVpNMiAxNmgxdjFoLTFaTTIgMTdoMXYxaC0xWiIvPgogICAgPHBhdGggZmlsbD0iI2I4MjU0NyIgZD0iTTE5IDZoMXYxaC0xWk0xOSA3aDF2MWgtMVpNMTkgOGgxdjFoLTFaTTE5IDloMXYxaC0xWk0xOSAxMGgxdjFoLTFaTTExIDExaDJ2MWgtMlpNMTkgMTFoMXYxaC0xWk0xMCAxMmgxdjFoLTFaTTEzIDEyaDF2MWgtMVpNMTkgMTJoMXYxaC0xWk05IDEzaDF2MWgtMVpNMTMgMTNoMXYxaC0xWk0xOSAxM2gxdjFoLTFaTTkgMTRoMXYxaC0xWk0xMyAxNGgxdjFoLTFaTTE5IDE0aDF2MWgtMVpNOCAxNWgxdjFoLTFaTTEzIDE1aDF2MWgtMVpNMTkgMTVoMXYxaC0xWk04IDE2aDF2MWgtMVpNMTMgMTZoMXYxaC0xWk0xOSAxNmgxdjFoLTFaTTcgMTdoMXYxaC0xWk0xMyAxN2gxdjFoLTFaTTE5IDE3aDF2MWgtMVpNNyAxOGgxdjFoLTFaTTEzIDE4aDF2MWgtMVpNMTkgMThoMXYxaC0xWk02IDE5aDF2MWgtMVpNMTMgMTloMXYxaC0xWk0xOSAxOWgxdjFoLTFaTTEzIDIwaDJ2MWgtMlpNMTggMjBoMnYxaC0yWiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjMDcwZTI5IiBzdHJva2U9IiMwNzBlMjkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiN3b3JkIiB5PSIyIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiN3b3JkIi8+CiAgPC9nPgogIDx1c2UgeGxpbms6aHJlZj0iI3FpdWt1IiBmaWxsPSIjOTAyNjMyIiB5PSIxIi8+CiAgPHVzZSB4bGluazpocmVmPSIjZGl6aHUiIGZpbGw9IiMzODUyOTYiIHk9IjEiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNxaXVrdSIgZmlsbD0idXJsKCNnb2xkKSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI2Rpemh1IiBmaWxsPSJ1cmwoI2ljZSkiLz4KICA8cGF0aCBkPSJNMjUgNWgxVjRoMlYzaDNWMmg0djFoMnYyaC0zdjFoLTV2MWgtMnYxaC0yeiBNNTYgNGgyVjNoM1YyaDJ2MWgxdjFoMXYzaC0yVjZoLTJWNWgtNXogTTg1IDVoMlY0aDJWMmg0djFoMnYxaDN2MWgtM3YxaC00VjVoLTJ2MWgtMnYxaC0yeiBNMTEzIDVWNGgzVjNoNHYxaDF2M2gtMlY2aC0zVjV6IiBmaWxsPSIjZTVmOGZmIiBzdHJva2U9IiMwYzE3M2IiIHN0cm9rZS13aWR0aD0iMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAtMSkiLz4KICA8cGF0aCBkPSJNMjUgNWgxVjRoMlYzaDNWMmg0djFoMnYyaC0zdjFoLTV2MWgtMnYxaC0yeiBNNTYgNGgyVjNoM1YyaDJ2MWgxdjFoMXYzaC0yVjZoLTJWNWgtNXogTTg1IDVoMlY0aDJWMmg0djFoMnYxaDN2MWgtM3YxaC00VjVoLTJ2MWgtMnYxaC0yeiBNMTEzIDVWNGgzVjNoNHYxaDF2M2gtMlY2aC0zVjV6IiBmaWxsPSIjOGJjN2YwIi8+CiAgPHBhdGggZD0iTTI1IDdWNWgxVjRoMlYzaDNWMmg0djFoMnYxaC00djFoLTR2MWgtMnYxeiBNNTYgNGgyVjNoM1YyaDJ2MWgxdjFoMXYxaC0yVjR6IE04NSA2VjVoMlY0aDJWMmg0djFoMnYxaDN2MWgtM1Y0aC04djJ6IE0xMTMgNGgzVjNoNHYxaDF2MWgtNFY0eiIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4=" alt="秋裤斗地主">
+    <img class="logo" id="tableLogo" alt="秋裤斗地主">
     <div class="hud frame"><span id="round"></span><i></i><span id="mult"></span></div>
     <nav>
       <button class="tool frame" id="audio" title="声音" aria-label="声音"></button>
-      <button class="tool frame" id="roster" title="同学录" aria-label="同学录"></button>
+      <button class="tool frame" id="roster" title="秋裤计分板" aria-label="秋裤计分板"></button>
       <button class="tool frame" id="info" title="玩法说明" aria-label="玩法说明"></button>
     </nav>
   </header>
@@ -607,9 +654,12 @@ function startFlakes() {
 }
 </script>
 <script>/* 原生像素过场。静景只绘制一次，前景按 24 帧更新。 */
-globalThis.startSnowScene = function startSnowScene(canvas, kind, losers, outfits = [], seats = [0,1,2]) {
-  const exile = kind === 'exile', width = exile ? 496 : 400, height = exile ? 144 : 188;
-  canvas.width = 400;
+globalThis.startSnowScene = function startSnowScene(canvas, kind, losers, outfits = [], seats = [0,1,2], homeHeight = 243) {
+  const home = kind === 'home', exile = kind === 'exile';
+  const width = home ? 432 : exile ? 496 : 400;
+  const height = home ? Math.max(243,Math.min(900,Math.round(homeHeight))) : exile ? 144 : 188;
+  const extraSky=home?Math.round((height-243)*.63):0, bottom=height-extraSky;
+  canvas.width = home ? width : 400;
   canvas.height = height;
   const view = canvas.getContext('2d'), scene = document.createElement('canvas');
   scene.width = width;
@@ -879,14 +929,126 @@ globalThis.startSnowScene = function startSnowScene(canvas, kind, losers, outfit
     }
     glow(410,105,39,'#ffc95870');
   }
-  skyline();
-  // 合影把校名石居中，流放时给右侧的回家路线留出空间。
-  const gateX = exile ? 0 : 28;
+  // 开场从积雪的校门广场望向教学楼。
+  function winterNight() {
+    const sky = ctx.createLinearGradient(0,-extraSky,0,140);
+    sky.addColorStop(0,'#080f35');
+    sky.addColorStop(.38,'#173980');
+    sky.addColorStop(.68,'#397bce');
+    sky.addColorStop(.87,'#83cef3');
+    sky.addColorStop(1,'#fdb799');
+    box(0,-extraSky,width,144+extraSky,sky);
+    for (let i=0;i<155+extraSky;i++) {
+      const x=rand()*width, y=rand()*(95+extraSky)-extraSky;
+      if(i%17===0){
+        glow(x,y,6,'#82c6ff95');
+        box(x-2,y,5,1,'#80ceff');
+        box(x,y-2,1,5,'#80ceff');
+      }
+      box(x,y,1,1,i%5===0?snow:'#b7ddff91');
+    }
+    ctx.save();
+    ctx.translate(0,-round(extraSky*.51));
+    glow(353,47,81,'#5aaeffbc');
+    glow(353,47,40,'#95f8ffcc');
+    oval(353,47,18,18,'#a2ecff');
+    oval(353,46,17,17,'#eaffff');
+    for(const [x,y,r] of [[343,44,3],[349,51,4],[355,56,2],[360,37,3],[365,47,2]])oval(x,y,r,r,'#d1f5ff');
+    ctx.restore();
+    for (let i=0;i<12+extraSky*.055;i++){
+      const x=rand()*width, y=106-rand()*(54+extraSky*.69);
+      for(let j=0;j<12;j++){
+        box(x+rand()*55-39,y+rand()*7,6+rand()*45,1+rand()*2,j%4?'#9fcffa19':'#d5e8ff28');
+      }
+    }
+    for (let x=0;x<width;x+=2){
+      const y=round(108+9*sin(x/38)+4*cos(x/11)+rand()*5);
+      box(x,y,2,144-y,'#265192');
+      box(x,y,2,2+rand()*4,'#649cdc');
+    }
+    for(let x=0;x<width;x+=13)pine(x,142,15+floor(rand()*31));
+    const field=ctx.createLinearGradient(0,141,0,bottom);
+    field.addColorStop(0,'#9ecbfc');
+    field.addColorStop(.32,'#78afea');
+    field.addColorStop(.72,'#4475bf');
+    field.addColorStop(1,'#1f3a83');
+    box(0,141,width,bottom-141,field);
+    for(let x=-5;x<width;x+=7){
+      oval(x,152+rand()*3,15,5+floor(rand()*6),'#d3f9ff');
+    }
+    for(const x of [-10,4,36,68,364,397,419,445])pine(x,158,75+floor(rand()*38));
+    // 透视铺砖和校门投影。
+    for(let dx=-95;dx<=95;dx+=38)line(216+dx,163,216+dx*(1+(bottom-163)/40),bottom,'#2448975c');
+    for(let y=168,step=9;y<bottom;y+=round(step),step*=1.45){
+      box(0,y,width,1,'#3868aa66');
+      box(0,y+1,width,1,'#c6ffff4b');
+    }
+    for(let i=0;i<8*(bottom-140);i++){
+      const x=rand()*width, y=153+rand()*(bottom-153);
+      box(x,y,rand()*13+1,1+rand()*.75,i%3?'#d5ffff37':'#15388133');
+    }
+    oval(215,161,179,5,'#4369a8');
+    oval(215,164,66,4,'#6088c7');
+  }
+  // 分层的松枝在雪堆两侧伸进画面。
+  function snowPine(x,y,h) {
+    box(x-4,y-h+9,9,h-9,dark);
+    for(let i=0;i<8;i++){
+      const top=y-h+floor(h*i*.102), r=round(h*(.075+i*.026));
+      for(let j=-r;j<=r;j++){
+        const d=abs(j), tip=round(top+d*(1.4-i*.095)+1.9*sin(j*.41+i)+rand()*2);
+        const cap=round(3+(1-d/r)*r*.24+rand()*2);
+        box(x+j,tip,1,cap+7+rand()*6,'#0c1a44');
+        box(x+j,tip,1,cap+rand()*8,'#193570');
+        box(x+j,tip,1,cap+rand()*4,'#3868b4');
+        box(x+j,tip,1,cap,'#72aff1');
+        if(rand()>.05)box(x+j,tip,1,cap*.55,j*(x-216)<0?'#d4f9ff':'#aad8ff');
+      }
+    }
+  }
+  function courtyard() {
+    for(const x of [84,133,164,270,312,341])glow(x,114,19,'#ffb8642b');
+    for(const dir of [-1,1]){
+      const x=216+dir*147;
+      for(let i=0;i<80;i++){
+        const d=rand()*52;
+        box(x+rand()*(26+d*.6)-15+dir*d*.34,173+d,1+rand()*8,1,'#ffe8bf69');
+      }
+      lamp(x,101);
+      glow(x,109,36,'#ffaa4980');
+      glow(x,182,43,'#ffb56069');
+      for(let i=0;i<25;i++){
+        const a=rand()*42;
+        oval(x+(26+a)*dir,178+rand()*5,10,5+floor(rand()*8),'#b4e4ff');
+      }
+      snowPine(x+dir*53,195,134+Math.min(39,extraSky*.2));
+      snowPine(x+dir*76,226,194+Math.min(86,extraSky*.5));
+      if(bottom>270)snowPine(x+dir*105,bottom-38,280);
+      for(let i=0;i<40;i++){
+        const a=rand()*100, y=round(bottom-30+a*.36+rand()*6);
+        oval(216+dir*(225-a),y,23,10,'#2d529d');
+        oval(216+dir*(225-a),y-5,23,10,'#609ee3');
+        oval(216+dir*(225-a),y-7,23,9,'#a7d9fa');
+      }
+    }
+    for(let i=0;i<11;i++){
+      const x=145-i*4-i*i*.48+(i%2)*7, y=167+i*3+i*i*.48, r=round(2+i*.29);
+      oval(x,y+1,r,r-1,'#adedff9c');
+      oval(x,y,r,r-1,'#2644828e');
+    }
+  }
   ctx.save();
-  ctx.translate(gateX,0);
+  ctx.translate(0,extraSky);
+  if(home)winterNight();
+  else skyline();
+  // 合影把校名石居中，流放时给右侧的回家路线留出空间。
+  const gateX = home ? 44 : exile ? 0 : 28, gateY = home ? 64 : 0;
+  ctx.save();
+  ctx.translate(gateX,gateY);
   gate();
   ctx.restore();
-  if (exile) {
+  if (home) courtyard();
+  else if (exile) {
     pine(322,100,68);
     pine(345,101,92);
     pine(362,103,55);
@@ -896,6 +1058,7 @@ globalThis.startSnowScene = function startSnowScene(canvas, kind, losers, outfit
     lamp(361,50);
     for (const x of [9,391]) pine(x,123,89);
   }
+  ctx.restore();
   ctx = view;
   ctx.imageSmoothingEnabled = false;
   const skin = '#ffd1a2', blush = '#f78c79', eyes = '#20142d';
@@ -1126,7 +1289,7 @@ globalThis.startSnowScene = function startSnowScene(canvas, kind, losers, outfit
   }
   // 合影采用两倍像素，先画三人的衣服和头，再把手势画到前景。
   function groupPortrait(t) {
-    const trio = [seats[1],0,seats[2]].map((id,i)=>{
+    const trio = [seats[1],seats[0],seats[2]].map((id,i)=>{
       const lost = losers.includes(id), phase = t+i*.64;
       const shake = lost ? round(sin(phase*47)) : 0;
       const x = 99 + (i-1)*45 + shake;
@@ -1312,17 +1475,18 @@ globalThis.startSnowScene = function startSnowScene(canvas, kind, losers, outfit
       box(sx+dx,sy+1,3,18,'#833637');
       box(sx+dx,sy+6,3,3,yellow);
     }
-    person(0,x,y-round(Math.max(0,sin(PI*t/.55))*10)*(t<.55),t,step);
+    person(seats[0],x,y-round(Math.max(0,sin(PI*t/.55))*10)*(t<.55),t,step);
     ctx.globalAlpha = 1;
   }
-  const flakes = Array.from({length:415},()=>[rand()*450,rand()*(height+6),rand()]);
+  const span=canvas.width+50;
+  const flakes = Array.from({length:home?round(2.5*height):415},()=>[rand()*span,rand()*(height+6),rand()]);
   function wind(t,front) {
     for (const [x,y,d] of flakes) {
       if ((d>.84)!==front) continue;
       const speed = .3+d*d;
-      const px = (x-t*speed*143+sin(t*3+d*8)*5)%450;
+      const px = (x-t*speed*143+sin(t*3+d*8)*5)%span;
       const py = (y+t*speed*53)%(height+6)-3;
-      const X = px<0 ? px+450:px;
+      const X = px<0 ? px+span:px;
       if(front){
         const size = d>.96 ? 2:1;
         line(X-20,py,X-20+size*3,py-size,'#ecffffb0',size);
@@ -1340,10 +1504,14 @@ globalThis.startSnowScene = function startSnowScene(canvas, kind, losers, outfit
     const camera = exile ? round(p*p*(3-2*p)*96) : 0;
     ctx.drawImage(scene,-camera,0);
     ctx.save();
-    ctx.translate(gateX-camera,0);
+    ctx.translate(gateX-camera,gateY+extraSky);
     schoolFlag(t);
     ctx.restore();
     wind(t,false);
+    if(home){
+      wind(t,true);
+      return;
+    }
     if(exile) {
       ctx.save();
       ctx.translate(-camera,0);
@@ -1374,8 +1542,8 @@ globalThis.startSnowScene = function startSnowScene(canvas, kind, losers, outfit
   return () => cancelAnimationFrame(frame);
 };
 </script>
-<script>/* 走廊查寝。袖口、手指、藏牌和马甲口袋共享同一组动作坐标。 */
-globalThis.startSearchScene = function startSearchScene(canvas, onDone) {
+<script>/* 走廊查寝。袖口、手指、藏牌和衣袋共享同一组动作坐标。 */
+globalThis.startSearchScene = function startSearchScene(canvas, onDone, id=0, outfit=0) {
   canvas.width = 400;
   canvas.height = 160;
   const view = canvas.getContext('2d');
@@ -1385,6 +1553,14 @@ globalThis.startSearchScene = function startSearchScene(canvas, onDone) {
   let g = bg.getContext('2d');
   const {round,abs,sin,cos,PI} = Math;
   const ink='#111329', skin='#ffd1a2', shade='#e18b62', white='#fff9e8', blue='#1b305b', red='#d4213e';
+  const tall=id===2||id===5, uniform=id===0||outfit===0;
+  const [hairColor,shine,fringe]={
+    0:['#222237','#44465d',[2,-4,-7,-3,-6,-3,-4,-2,-6,-5,-7,-3,2]],
+    1:['#39242a','#724139',[2,-4,-3,-6,-2,-5,-4,-8,-6,-9,-4,-6,2]],
+    2:['#212542','#43517b',[2,-3,-5,-7,-8,-9,-8,-6,-5,-4,-6,-3,2]],
+    4:['#492b26','#86513b',[2,-3,-5,-4,-8,-5,-7,-4,-6,-8,-4,-2,2]],
+    5:['#252436','#514456',[2,-5,-7,-7,-8,-8,-9,-9,-7,-8,-7,-5,2]]
+  }[id];
   function box(x,y,w,h,c) {
     g.fillStyle=c;
     g.fillRect(round(x),round(y),round(w),round(h));
@@ -1467,32 +1643,44 @@ globalThis.startSearchScene = function startSearchScene(canvas, onDone) {
   hall();
   g=view;g.imageSmoothingEnabled=false;
 
-  // 头部坐标以脸的中心为原点。视线从马甲口袋转向手里的牌。
+  // 头部坐标以脸的中心为原点。视线从衣袋转向手里的牌。
   function face(teacher,x,y,t,reach,lift) {
     g.save();g.translate(round(x),round(y));g.scale(2,2);
     const off=teacher?4:-4, blink=(t+(teacher ? .23 : 0))%1.87<.085;
-    const look=teacher?1:-1, hair=teacher?'#2a293b':'#222237';
+    const look=teacher?1:-1, hair=teacher?'#2a293b':hairColor;
     for (const d of [-1,1]){
       oval(d*22,4,5,6,ink);oval(d*22,4,3,4,shade);box(d*22-1,3,2,3,'#ad5944');
     }
     oval(0,0,24,21,ink);
     oval(0,1,22,18,shade);oval(0,1,21,16,skin);
     box(-14,14,29,3,skin);
-    const bangs=teacher?[2,-5,-9,-10,-11,-11,-10,-10,-9,-8,-6,-5,-2]:[2,-4,-7,-3,-6,-3,-4,-2,-6,-5,-7,-3,2];
+    const bangs=teacher?[2,-5,-9,-10,-11,-11,-10,-10,-9,-8,-6,-5,-2]:fringe;
     for(let j=-24;j<=24;j++) {
       const a=Math.sqrt(1-(j/24)**2);
-      const top=round(-4-a*(teacher?18:20)),bottom=bangs[Math.floor((j+24)*13/49)];
+      const top=round(-4-a*(teacher||id===5?18:20)),bottom=bangs[Math.floor((j+24)*13/49)];
       box(j,top,1,bottom-top+1,ink);
       if(abs(j)<23)box(j,top+2,1,bottom-top-3,hair);
-      if(abs(j)<19 && j%5 && top+6<bottom)box(j,top+4,1,2,teacher?'#55526a':'#44465d');
+      if(abs(j)<19 && j%5 && top+6<bottom)box(j,top+4,1,2,teacher?'#55526a':shine);
       if(j>15 || j<-15)box(j,top,1,1,j>0?'#7690be':'#e89965');
     }
     if(teacher) {
       box(-21,-10,3,10,'#8a7a7e');box(19,-8,3,8,'#8a7a7e');
       box(-20,-8,1,5,'#b5a394');
     } else {
-      box(-8,-25,14,6,ink);box(-4,-27,6,4,ink);box(-6,-23,12,5,hair);
-      box(-1,-25,2,3,hair);box(-5,-21,5,1,'#50516b');
+      if(id===0){
+        box(-8,-25,14,6,ink);box(-4,-27,6,4,ink);box(-6,-23,12,5,hair);
+        box(-1,-25,2,3,hair);box(-5,-21,5,1,'#50516b');
+      }else if(id===1||id===4){
+        for(const [a,b] of [[-17,-16],[-11,-20],[-5,-23],[3,-21],[10,-20],[17,-16]]){
+          box(a-4,b-4,8,7,ink);box(a-2,b-2,5,8,hair);box(a-2,b-2,2,2,shine);
+        }
+      }else if(id===5){
+        for(const a of [-10,-4,3,9]){
+          const b=abs(a)>5?-22:-23;
+          box(a-3,b,6,5,ink);box(a-2,b+2,4,6,hair);box(a-1,b+2,2,1,shine);
+        }
+      }
+      if(id===4)for(const [a,b] of [[-19,5],[-16,10],[-13,9],[9,8],[13,10],[15,6],[-1,-3]])box(a,b,2,2,'#c95842');
       for(let j=0;j<3;j++)box(7+j*3,-3,1,4+j%2,'#aa878a');
     }
     for(const d of [-1,1]){
@@ -1510,6 +1698,11 @@ globalThis.startSearchScene = function startSearchScene(canvas, onDone) {
       if(blink)box(X-3,3,7,2,ink);
       else {
         oval(dx,dy,teacher?2:3,3,ink);box(dx-1,dy-2,2,2,'#fffeeb');
+      }
+      if(!teacher&&id===2){
+        box(X-8,-3,16,2,ink);box(X-7,8,14,2,ink);
+        box(X-8,-2,2,10,ink);box(X+6,-2,2,10,ink);
+        box(off-2,0,4,2,ink);box(X-5,-1,3,1,white);
       }
     }
     if(teacher) {
@@ -1538,27 +1731,46 @@ globalThis.startSearchScene = function startSearchScene(canvas, onDone) {
   }
   function student(x,dy,t,reach,lift) {
     g.save();g.translate(x,dy);
-    oval(0,129,68,41,ink);
-    box(-68,129,137,50,ink);
-    oval(0,130,64,38,white);
-    box(-64,130,129,48,white);
+    const w=tall?61:68, coat=uniform?white:'#252638';
+    oval(0,129,w,41,ink);
+    box(-w,129,2*w+1,50,ink);
+    oval(0,130,w-4,38,coat);
+    box(4-w,130,2*w-7,48,coat);
     for(const d of [-1,1]){
-      const a=d*48;
-      line(a-13*d,101,a+7*d,117,blue,12);line(a+7*d,117,a+9*d,164,blue,12);
-      line(a-13*d,101,a+7*d,117,red,5);line(a+7*d,117,a+9*d,164,red,5);
-      line(d*43,115,d*44,166,'#b5b9cd',3);
-    }
-    box(-42,97,85,77,ink);
-    for(const a of [-38,6]){
-      for(let i=0;i<4;i++){
-        box(a,99+i*18,33,16,'#292c41');
-        box(a+1,100+i*18,30,3,'#464962');
-        box(a+4,100+i*18,10,2,'#616681');
+      const a=d*(w-20);
+      if(uniform){
+        line(a-13*d,101,a+7*d,117,blue,12);line(a+7*d,117,a+9*d,164,blue,12);
+        line(a-13*d,101,a+7*d,117,red,5);line(a+7*d,117,a+9*d,164,red,5);
+      }else{
+        line(a-10*d,101,a+6*d,119,'#434561',4);line(a+6*d,119,a+8*d,164,'#36384f',4);
       }
+      line(a-d*5,115,a-d*4,166,uniform?'#b5b9cd':ink,3);
     }
-    box(-4,98,9,70,white);box(-1,100,2,66,'#757489');
-    box(-3,109,6,11,ink);box(-2,110,4,6,'#aba9ba');
-    box(-42,127,35,28,'#101122');
+    if(id===0){
+      box(-42,97,85,77,ink);
+      for(const a of [-38,6]){
+        for(let i=0;i<4;i++){
+          box(a,99+i*18,33,16,'#292c41');
+          box(a+1,100+i*18,30,3,'#464962');
+          box(a+4,100+i*18,10,2,'#616681');
+        }
+      }
+      box(-4,98,9,70,white);box(-1,100,2,66,'#757489');
+      box(-3,109,6,11,ink);box(-2,110,4,6,'#aba9ba');
+      box(-42,127,35,28,'#101122');
+    }else if(uniform){
+      for(const d of [-1,1])line(d*26,95,d*4,110,blue,11);
+      box(-2,102,4,66,'#9295a9');box(-3,111,6,9,'#646780');box(-2,112,4,4,white);
+      box(14,118,12,8,red);box(17,120,6,3,white);
+    }else if(outfit===1){
+      for(const d of [-1,1]){
+        oval(d*32,94,19,17,ink);oval(d*32,94,16,14,'#434465');
+        line(d*37,94,d*11,109,'#34354f',10);
+        box(d*12-1,106,3,24,'#cdd3f0');box(d*12-2,128,5,6,white);
+      }
+    }else{
+      oval(0,95,25,13,'#4b4c62');oval(0,94,22,11,ink);oval(0,92,19,9,skin);
+    }
     face(false,0,62+round(sin(t*37)*(1+lift)),t,reach,lift);
     if(t>1.35 && t<2.68) {
       for(let i=0;i<3;i++){
@@ -1570,6 +1782,10 @@ globalThis.startSearchScene = function startSearchScene(canvas, onDone) {
     g.restore();
   }
   function pocket(x,y){
+    if(id!==0&&uniform){
+      box(x-19,y,38,24,'#80869e');box(x-17,y+2,34,20,'#e7e5df');
+      box(x-17,y+2,34,4,white);box(x-17,y+6,34,1,'#b5b9cd');return;
+    }
     box(x-19,y,38,24,ink);
     box(x-17,y+2,34,20,'#32354b');
     box(x-17,y+2,34,4,'#545a72');
@@ -1670,7 +1886,7 @@ globalThis.startSearchScene = function startSearchScene(canvas, onDone) {
     const dip=progress(t,1.26,1.64)-progress(t,1.78,2.04);
     const lift=progress(t,1.77,2.77), fan=progress(t,2.24,2.92);
     const jolt=progress(t,1.59,1.78)-progress(t,1.78,2.2);
-    const x=299+round(sin(41*t)*(1+lift)+6*jolt), y=round(sin(32*t)-7*jolt);
+    const x=299+round(sin(41*t)*(1+lift)+6*jolt), y=round(sin(32*t)-7*jolt)-(tall?4:0);
     const px=x-25, py=129+y;
     const tx=86+round(reach*54),ty=round(reach*6);
     const grab=progress(t,.43,1.31);
@@ -1695,16 +1911,16 @@ globalThis.startSearchScene = function startSearchScene(canvas, onDone) {
     speech(t);
   }
   const start=performance.now();
-  let id,stopped=false,last=-1;
+  let frame,stopped=false,last=-1;
   function update(now) {
     if(stopped)return;
     const elapsed=(now-start)/1000, tick=Math.floor(elapsed*24);
     if(tick!==last){last=tick;draw(Math.min(tick/24,5.2))}
     if(elapsed>=5.2){stopped=true;onDone();return}
-    id=requestAnimationFrame(update);
+    frame=requestAnimationFrame(update);
   }
   update(start);
-  return ()=>{stopped=true;cancelAnimationFrame(id)};
+  return ()=>{stopped=true;cancelAnimationFrame(frame)};
 };
 </script>
 <script>'use strict';
@@ -1712,10 +1928,10 @@ const $ = id=>document.getElementById(id);
 const all = selector=>Array.from(document.querySelectorAll(selector));
 // 保持旧存档和人物画像的编号，空位不参与轮换。
 const people = [
-  {name:'你'}, {name:'眼子',lv:0}, {name:'站长',lv:2}, null,
+  {name:'dbr',lv:1}, {name:'眼子',lv:0}, {name:'站长',lv:2}, null,
   {name:'zyr',lv:1}, {name:'鼠',lv:1}
 ];
-const opponentIds=people.flatMap((p,id)=>p&&id?[id]:[]);
+const cast=people.flatMap((p,id)=>p?[id]:[]);
 const levels=['新手','中级','高手'], clothes=['白色条纹校服','黑色帽衫','黑色圆领卫衣'];
 const rand=n=>Math.floor(Math.random()*n);
 function shuffle(array){
@@ -1729,11 +1945,12 @@ const saveKey='winter.poker.v1';
 let profile;
 try { profile=JSON.parse(localStorage.getItem(saveKey)) } catch {}
 if(!profile) profile={
-  outfits:people.map((p,id)=>p&&id?rand(3):0), balances:people.map(p=>p?30:0), round:0, previous:[], sound:true
+  outfits:people.map((p,id)=>p&&id?rand(3):0), sound:true
 };
 function save(){try{localStorage.setItem(saveKey,JSON.stringify(profile))}catch{}}
 const g={};
-const nameAt=seat=>people[g.ids[seat]].name;
+const nameAt=seat=>seat===0?'你':people[g.ids[seat]].name;
+const opponents=()=>cast.filter(id=>id!==g.ids[0]&&profile.balances[id]>0);
 const factor=()=>g.roll*2**g.bombs;
 const role=seat=>g.landlord===seat?'地主':'农民';
 const unit=()=>factor()*g.bid;
@@ -1757,6 +1974,7 @@ function notes(freqs,d=0.065,wave='square'){
   });
 }
 document.addEventListener('pointerdown',unlock);
+$('tableLogo').src=$('titleLogo').src;
 $('info').innerHTML=icon('help'); $('roster').innerHTML=icon('book');
 function audioIcon(){
   $('audio').innerHTML=icon(profile.sound?'sound':'mute');
@@ -1781,16 +1999,17 @@ function seats(){
   for(let seat=0;seat<3;seat++){
     const id=g.ids[seat], node=$('seat'+seat);
     node.innerHTML='<canvas class="person" title="'+outfit(id)+'"></canvas>'+
-      '<div class="plate frame"><div class="who"><strong>'+people[id].name+'</strong>'+(seat?badge(id):'')+'<span class="role"></span></div>'+
+      '<div class="plate frame"><div class="who"><strong>'+nameAt(seat)+'</strong>'+(seat?badge(id):'')+'<span class="role"></span></div>'+
       '<div class="stats"></div></div><div class="speech"></div>';
     paintKid(node.querySelector('canvas'),id,profile.outfits[id]);
   }
 }
+let blinkTimer;
 function blink(){
   const s=rand(3), id=g.ids[s], c=$('seat'+s).querySelector('canvas');
   paintKid(c,id,profile.outfits[id],true);
   setTimeout(()=>paintKid(c,id,profile.outfits[id]),140);
-  setTimeout(blink,900+rand(1300));
+  blinkTimer=setTimeout(blink,900+rand(1300));
 }
 function status(){
   $('round').innerHTML='第 <b>'+String(profile.round).padStart(2,'0')+'</b> 局';
@@ -1799,6 +2018,7 @@ function status(){
   for(let seat=0;seat<3;seat++){
     const node=$('seat'+seat), active=g.turn===seat&&['bid','play'].includes(g.phase);
     node.classList.toggle('active',active);
+    node.classList.toggle('out',!profile.balances[g.ids[seat]]);
     const isLord=seat===g.landlord;
     node.querySelector('.stats').innerHTML='<span title="剩余手牌">'+icon('card')+'<b>'+g.hands[seat].length+'</b></span><i></i><span title="秋裤余额">'+money(profile.balances[g.ids[seat]])+'</span>';
     const r=node.querySelector('.role');
@@ -1912,7 +2132,7 @@ function schedule(fn,ms){
   resume();
 }
 function resume(){
-  if(!pending||!$('layer').hidden||document.hidden)return;
+  if(!pending||(!$('layer').hidden&&g.phase!=='over')||document.hidden)return;
   clearTimeout(timer);
   pending.due=performance.now()+pending.ms;
   timer=setTimeout(()=>{const next=pending.fn; pending=null; next()},pending.ms);
@@ -1922,11 +2142,58 @@ function pause(){
   if(pending&&pending.due){pending.ms=Math.max(0,pending.due-performance.now());pending.due=0}
 }
 document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+let stopGate;
+function drawGate(){
+  if($('menu').hidden)return;
+  if(stopGate)stopGate();
+  const menu=$('menu');
+  const h=Math.round(360*menu.clientHeight/menu.clientWidth);
+  stopGate=startSnowScene($('gateArt'),'home',[],profile.outfits,[],Math.max(243,h));
+}
+window.addEventListener('resize',drawGate);
+function home(){
+  clearTimeout(timer);pending=null;
+  clearTimeout(warning);clearTimeout(blinkTimer);
+  g.phase='home';drag=null;
+  closeModal();
+  $('game').hidden=true;
+  $('menu').hidden=false;
+  $('opening').hidden=false;
+  $('selection').hidden=true;
+  drawGate();
+}
+$('startGame').onclick=()=>{
+  if(g.phase!=='home')return;
+  profile.balances=people.map(p=>p?30:0);
+  profile.previous=[];profile.round=0;save();
+  g.phase='select';
+  $('opening').hidden=true;
+  $('selection').hidden=false;
+  $('characters').innerHTML=cast.map(id=>'<button class="pick frame" aria-label="'+people[id].name+'"><canvas></canvas><strong>'+people[id].name+'</strong></button>').join('');
+  all('#characters button').forEach((button,i)=>{
+    const id=cast[i];
+    paintKid(button.querySelector('canvas'),id,profile.outfits[id]);
+    button.onclick=()=>selectPlayer(id);
+  });
+  notes([392,523,659],.07,'triangle');
+};
+function selectPlayer(id){
+  if(g.phase!=='select'||!cast.includes(id)||!profile.balances[id])return;
+  stopGate();stopGate=null;
+  $('menu').hidden=true;
+  $('game').hidden=false;
+  notes([523,659,784],.07);
+  g.ids=[id];
+  newRound();
+  blinkTimer=setTimeout(blink,1500);
+}
 function newRound(){
-  const pool=opponentIds.filter(id=>!profile.previous.includes(id));
-  profile.previous=shuffle(pool).slice(0,2);
-  g.ids=[0,...profile.previous];
-  for(const id of g.ids)if(!profile.balances[id]) profile.balances[id]=30;
+  const live=opponents();
+  // 优先换上轮空的同学。存活人数不够时，只补足缺少的座位。
+  const fresh=shuffle(live.filter(id=>!profile.previous.includes(id)));
+  const last=shuffle(live.filter(id=>profile.previous.includes(id)));
+  profile.previous=shuffle([...fresh,...last].slice(0,2));
+  g.ids=[g.ids[0],...profile.previous];
   profile.round++; save();
   g.roll=1+rand(5); g.bombs=0;
   g.first=(profile.round-1)%3;
@@ -2049,11 +2316,11 @@ function closeModal(){
   resume();
 }
 function checkDorm(){
-  const cost=Math.min(2,profile.balances[0]);
+  const cost=Math.min(2,profile.balances[g.ids[0]]);
   modal('alarm','<h2>走廊里传来若有若无的脚步……</h2>'+
     '<div class="choices"><div>'+btn('藏牌','hide','gold')+'<small>扣 '+cost+' 条 · 10% 被抓</small></div>'+
     '<div>'+btn('不藏','risk','blue')+'<small>被抓概率随机</small></div></div>'+
-    '<p>被小满主任抓到，秋裤清零，流放回家。</p>');
+    '<p>被小满抓到就流放回家。'+(cost===profile.balances[g.ids[0]]?'藏牌也会用完秋裤，直接出局。':'秋裤归零即出局。')+'</p>');
   notes([117,98,110],.38,'triangle');
   layer.querySelector('[data-do="hide"]').onclick=()=>resolveCheck(true);
   layer.querySelector('[data-do="risk"]').onclick=()=>resolveCheck(false);
@@ -2061,18 +2328,24 @@ function checkDorm(){
 function resolveCheck(hide){
   if(g.phase!=='check')return;
   g.phase='checking';
-  const before=profile.balances[0];
-  if(hide)profile.balances[0]=Math.max(0,before-2);
+  const player=g.ids[0], before=profile.balances[player];
+  if(hide)profile.balances[player]=Math.max(0,before-2);
   g.risk=hide?10:1+rand(100);
   g.caught=rand(100)<g.risk;
-  if(g.caught)profile.balances[0]=0;
-  g.fine=before-profile.balances[0];
+  if(g.caught)profile.balances[player]=0;
+  g.fine=before-profile.balances[player];
   save();status();
   if(g.caught){
     if(!hide){exile();return}
     modal('search','<h2>小满主任停在了你面前</h2><canvas class="scene"></canvas>'+
       '<p>藏牌扣了 '+Math.min(2,before)+' 条，牌还是被翻出来了。</p>');
-    stopAnimation=startSearchScene(layer.querySelector('canvas'),exile);
+    stopAnimation=startSearchScene(layer.querySelector('canvas'),exile,player,profile.outfits[player]);
+    return;
+  }
+  if(!profile.balances[player]){
+    modal('safe','<h2>秋裤用完了，游戏结束</h2><p>牌藏好了，可你也交出了最后的 '+g.fine+' 条秋裤。</p>'+btn('返回校门','home','gold'));
+    notes([392,330,262],.16);
+    finish();
     return;
   }
   modal('safe',hide?'<h2>藏好了！</h2><p>脚步声渐渐远了。藏牌损失了 '+g.fine+' 条秋裤。</p>':
@@ -2084,12 +2357,18 @@ function backIn(){
   if(g.phase!=='checking')return;
   closeModal();g.phase='play';advance();
 }
+function finish(){
+  g.phase='over';
+  layer.querySelector('button').onclick=home;
+  schedule(home,7000);
+}
 function exile(){
+  if(g.phase!=='checking')return;
   modal('exile','<h2>秋裤清零，流放回家！</h2><canvas class="scene"></canvas>'+
-    '<p>这次被抓的概率是 '+g.risk+'%。小满主任抓了个正着，共损失 '+g.fine+' 条秋裤。</p>'+btn('继续牌局','resume','gold'));
-  stopAnimation=startSnowScene(layer.querySelector('canvas'),'exile',[0],profile.outfits);
+    '<p>这次被抓的概率是 '+g.risk+'%。共损失 '+g.fine+' 条秋裤，游戏结束。</p>'+btn('返回校门','home','gold'));
+  stopAnimation=startSnowScene(layer.querySelector('canvas'),'exile',[g.ids[0]],profile.outfits,g.ids);
   notes([392,370,294,196],.21,'triangle');
-  layer.querySelector('button').onclick=backIn;
+  finish();
 }
 function settle(winner){
   const l=g.landlord, farmers=[0,1,2].filter(i=>i!==l);
@@ -2107,13 +2386,19 @@ function settle(winner){
     }
   }
   g.ids.forEach((id,i)=>bal[id]+=diff[i]);save();status();
-  const deltas=[1,0,2].map(i=>'<div>'+nameAt(i)+' · '+role(i)+'<strong class="'+(diff[i]>0?'gain':'loss')+'">'+icon('pants')+signed(diff[i])+'</strong></div>').join('');
-  modal('result','<h2>'+(won?'赢啦！今晚暖和了':'输了！寒风直往腿里钻')+'</h2>'+
+  const out=!bal[g.ids[0]], clear=!out&&opponents().length<2;
+  const title=out?'秋裤清零，游戏结束':clear?'通关！你守住了秋裤':won?'赢啦！今晚暖和了':'输了！寒风直往腿里钻';
+  const deltas=[1,0,2].map(i=>{
+    const left=bal[g.ids[i]];
+    return '<div class="'+(left?'':'out')+'">'+nameAt(i)+' · '+role(i)+'<strong class="'+(diff[i]>0?'gain':'loss')+'">'+icon('pants')+signed(diff[i])+'</strong><small>'+(left?'剩 '+left+' 条':'0 条 · 已出局')+'</small></div>';
+  }).join('');
+  modal('result','<h2>'+title+'</h2>'+
     '<canvas class="scene"></canvas><p>'+losers.map(nameAt).join('、')+'在风雪里发抖。底分 '+g.bid+' × 倍率 '+factor()+' = 每份 '+unit()+' 条'+(g.fine?'。'+(g.caught?'查寝':'藏牌')+'已扣 '+g.fine+' 条':'')+'</p>'+
-    '<div class="totals">'+deltas+'</div>'+btn('再来一局','next','gold'));
+    '<div class="totals">'+deltas+'</div>'+(out||clear?btn('返回校门','home','gold'):btn('再来一局','next','gold')));
   stopAnimation=startSnowScene(layer.querySelector('canvas'),'cold',losers.map(i=>g.ids[i]),profile.outfits,g.ids);
-  notes(won?[523,659,784,1046]:[392,349,294,196],.15,'triangle');
-  layer.querySelector('button').onclick=()=>{closeModal();newRound()};
+  notes(won||clear?[523,659,784,1046]:[392,349,294,196],.15,'triangle');
+  if(out||clear)finish();
+  else layer.querySelector('button').onclick=()=>{closeModal();newRound()};
 }
 function openPage(title,content){
   if(!layer.hidden)return;
@@ -2129,19 +2414,23 @@ $('info').onclick=()=>openPage('宿舍牌局怎么玩',
   '<p><b>飞机</b>　至少两组连续的三张，如 333 444。每组可不带牌，也可统一带一张或一对。跟牌时组数和带法要相同，只比最大的一组三张。</p>'+
   '<p><b>飞机带单</b>　如 333 444 + 7 8。单张可以同点，跟牌时 777 888 999 + 666 也能压 333 444 555 + J Q K。带牌不能和飞机里的三张同点。</p>'+
   '<p><b>飞机带对</b>　如 333 444 + 77 88。每组三张带一对，各对点数不同，也不能和飞机里的三张同点。</p>'+
-  '<p><b>秋裤</b>　每份为底分乘倍率。炸弹、王炸各翻倍。地主和两名农民各结算一份，每人起始 30 条，最多输到 0，下次上桌时补至 30 条。秋裤仅为游戏积分。</p>'+
-  '<p><b>查寝</b>　每局有 45% 概率听到脚步，选择不限时。藏牌先扣 2 条，仍有 10% 概率被搜出牌。不藏则随机抽取 1%～100% 的被抓概率，再按该概率判定。被抓一律清空秋裤、流放回家。点「继续牌局」回到刚才那一手。</p></div>');
+  '<p><b>秋裤</b>　每份为底分乘倍率。炸弹、王炸各翻倍。地主和两名农民各结算一份，最多输到 0。秋裤仅为游戏积分。</p>'+
+  '<p><b>出局与通关</b>　秋裤归零的同学变灰并退出。你归零或被流放，游戏结束。你还有秋裤、其他同学不足两人时通关。从校门重新开始，五人各有 30 条。</p>'+
+  '<p><b>查寝</b>　每局有 45% 概率听到脚步，选择不限时。藏牌先扣 2 条，仍有 10% 概率被搜出牌。不藏则随机抽取 1%～100% 的被抓概率，再按该概率判定。被抓会清空秋裤、流放回家。</p></div>');
 $('roster').onclick=()=>{
   if(!layer.hidden)return;
-  const ids=[...opponentIds,0];
-  const rows=ids.map(id=>'<div class="mate"><canvas></canvas><div><strong>'+people[id].name+'</strong> '+(id?badge(id):'')+'<span>'+money(profile.balances[id])+(g.ids.includes(id)?' · 在桌':'')+'</span></div></div>');
-  openPage('宿舍同学录','<div class="mates">'+rows.slice(0,-1).join('')+'</div>'+rows.at(-1)+'<small>四位同学随机分成两组，每局轮换，左右座位随机。</small>');
+  const player=g.ids[0], ids=[...cast.filter(id=>id!==player),player];
+  const rows=ids.map(id=>{
+    const n=profile.balances[id], me=id===player;
+    return '<div class="mate'+(n?'':' out')+'"><canvas></canvas><div><strong>'+(me?'你':people[id].name)+'</strong> '+(me?'':badge(id))+'<span>'+money(n)+(n?(g.ids.includes(id)?' · 在桌':''):' · 已出局')+'</span></div></div>';
+  });
+  openPage('秋裤计分板','<div class="mates">'+rows.slice(0,-1).join('')+'</div>'+rows.at(-1)+'<small>灰色角色已出局。优先让上局没打牌的同学上桌。</small>');
   all('.mate canvas').forEach((canvas,i)=>{const id=ids[i];paintKid(canvas,id,profile.outfits[id])});
 };
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!layer.hidden&&layer.className==='page') closeModal();
 });
-startFlakes();newRound();setTimeout(blink,1500);
+startFlakes();home();
 </script>
 </body>
 </html>
